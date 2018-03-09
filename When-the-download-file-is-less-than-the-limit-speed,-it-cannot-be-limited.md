@@ -18,12 +18,12 @@ Features: AsynchDNS IPv6 Largefile NTLM NTLM_WB SSL TLS-SRP UnixSockets HTTPS-pr
                                  Dload  Upload   Total   Spent    Left  Speed
 100 3788k  100 3788k    0     0  3788k      0  0:00:01 --:--:--  0:00:01 28.6M
 
-> real	0m0.145s
+real	0m0.145s
 user	0m0.033s
 sys	0m0.021s
 
 ```
-
+Real download time: `real	0m0.145s`
 
 ### I expected the following
 
@@ -44,6 +44,8 @@ user	0m0.027s
 sys	0m0.013s
 
 ```
+Real download time: `real	0m0.936s`
+
 
 ### The cause of the problem
 ```c
@@ -62,7 +64,7 @@ long Curl_pgrsLimitWaitTime(curl_off_t cursize,
   ..........
 }
 ```
-
+When the download file is less than the limit speed, it cannot be limited
 ### operating system
 ```
 Linux california 4.13.2-1.el7.elrepo.x86_64 #1 SMP Wed Sep 13 18:48:00 EDT 2017 x86_64 x86_64 x86_64 GNU/Linux
