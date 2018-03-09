@@ -48,9 +48,9 @@ long Curl_pgrsLimitWaitTime(curl_off_t cursize,
 {
   .......
 
-  /* not enough data yet */**
-  **if(size < limit)**
-    **return -1;**
+  /* not enough data yet */
+  if(size < limit)
+    return -1;
 
   ..........
 }
