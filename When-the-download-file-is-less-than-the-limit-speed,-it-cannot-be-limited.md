@@ -47,7 +47,7 @@ sys	0m0.013s
 Real download time: `real	0m0.936s`
 
 
-### The cause of the problem
+### The reason for the problem is here
 ```c
 long Curl_pgrsLimitWaitTime(curl_off_t cursize,
                             curl_off_t startsize,
