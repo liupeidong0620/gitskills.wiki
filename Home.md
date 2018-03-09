@@ -1,8 +1,11 @@
 ### I did this
+
+### Download file size:
 ```
 [root@california src]# du -sh curl-7.58.0.tar.gz
 3.8M	curl-7.58.0.tar.gz
 ```
+### Problems with the new version：
 ```
 [root@california src]# ./curl -V
 curl 7.57.0 (x86_64-pc-linux-gnu) libcurl/7.57.0 OpenSSL/1.0.2h
@@ -15,12 +18,16 @@ Features: AsynchDNS IPv6 Largefile NTLM NTLM_WB SSL TLS-SRP UnixSockets HTTPS-pr
                                  Dload  Upload   Total   Spent    Left  Speed
 100 3788k  100 3788k    0     0  3788k      0  0:00:01 --:--:--  0:00:01 28.6M
 
-real	0m0.145s
+> real	0m0.145s
 user	0m0.033s
 sys	0m0.021s
 
 ```
 
+
+### I expected the following
+
+### Correct performance
 ```
 [root@california src]# ./curl -V
 curl 7.36.0 (x86_64-unknown-linux-gnu) libcurl/7.36.0 OpenSSL/1.0.2h
@@ -38,7 +45,7 @@ sys	0m0.013s
 
 ```
 
-### I expected the following
+### The cause of the problem
 ```c
 long Curl_pgrsLimitWaitTime(curl_off_t cursize,
                             curl_off_t startsize,
@@ -46,7 +53,7 @@ long Curl_pgrsLimitWaitTime(curl_off_t cursize,
                             struct curltime start,
                             struct curltime now)
 {
-  .......
+  ...........
 
   /* not enough data yet */
   if(size < limit)
