@@ -5,7 +5,7 @@
 [root@california src]# du -sh dyninst-testsuite-9.3.1-1.el7.x86_64.rpm
 17M	dyninst-testsuite-9.3.1-1.el7.x86_64.rpm
 ```
-### Problems with the new version([#2371](https://github.com/curl/curl/pull/2373))
+### This post-submission test([#2371](https://github.com/curl/curl/pull/2373))
 ```
 [root@california src]# ./curl -V
 curl 7.59.0-DEV (x86_64-pc-linux-gnu) libcurl/7.59.0-DEV OpenSSL/1.0.2h
