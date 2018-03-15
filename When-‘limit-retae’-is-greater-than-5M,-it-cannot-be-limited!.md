@@ -73,7 +73,7 @@ void Curl_pgrsSetDownloadCounter(struct Curl_easy *data, curl_off_t size)
   }
 }
 ```
-   When the download file is less than the limit speed, it cannot be limited
+  Limit frequent update parameters.
 
 
 ### execute the program:
