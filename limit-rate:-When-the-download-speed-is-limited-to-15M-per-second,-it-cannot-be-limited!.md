@@ -75,6 +75,30 @@ void Curl_pgrsSetDownloadCounter(struct Curl_easy *data, curl_off_t size)
 ```
   Limit frequent update parameters.what do you think?
 
+### Modify the upload speed limit code.
+```
+void Curl_pgrsSetUploadCounter(struct Curl_easy *data, curl_off_t size)
+{
+  struct curltime now = Curl_now();
+
+  data->progress.uploaded = size;
+
+  /* upload speed limit */
+  if((data->set.max_send_speed > 0) &&
+     (Curl_pgrsLimitWaitTime(data->progress.uploaded,
+                             data->progress.ul_limit_size,
+                             data->set.max_send_speed,
+                             data->progress.ul_limit_start,
+                             now) == 0)) {
+    if(size && \
+       ((size - data->progress.ul_limit_size) < data->set.max_send_speed)) {
+       return;
+    }
+    data->progress.ul_limit_start = now;
+    data->progress.ul_limit_size = size;
+  }
+}
+```
 
 ### execute the program:
 ```
@@ -95,6 +119,7 @@ user	0m0.011s
 sys	0m0.034s
 ```
 Real download time: `real	0m1.136s`
+
 ### operating system
 ```
 Linux california 4.13.2-1.el7.elrepo.x86_64 #1 SMP Wed Sep 13 18:48:00 EDT 2017 x86_64 x86_64 x86_64 GNU/Linux
