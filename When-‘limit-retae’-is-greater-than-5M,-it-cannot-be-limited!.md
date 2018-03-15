@@ -62,11 +62,12 @@ void Curl_pgrsSetDownloadCounter(struct Curl_easy *data, curl_off_t size)
                              data->set.max_recv_speed,
                              data->progress.dl_limit_start,
                              now) == 0)) {
-    /* Added code */
+    /* ====================== Added code  ==================*/
     if(size && \
        ((size - data->progress.dl_limit_size) < data->set.max_recv_speed)) {
        return;
     }
+    /* ====================================================*/
     data->progress.dl_limit_start = now;
     data->progress.dl_limit_size = size;
   }
