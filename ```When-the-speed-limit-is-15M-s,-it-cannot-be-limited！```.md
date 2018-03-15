@@ -23,7 +23,7 @@ user	0m0.046s
 sys	0m0.117s
 
 ```
-Real download time: `real	0m0.384s`()
+Real download time: `real	0m0.384s`(Test a few more times you will find!)
 
 ### I expected the following
 
