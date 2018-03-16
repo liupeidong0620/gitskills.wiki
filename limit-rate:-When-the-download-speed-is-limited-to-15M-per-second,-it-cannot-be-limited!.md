@@ -110,3 +110,6 @@ Linux california 4.13.2-1.el7.elrepo.x86_64 #1 SMP Wed Sep 13 18:48:00 EDT 2017 
 ```
 weiyixuan
 ```
+```c
+struct
+```
