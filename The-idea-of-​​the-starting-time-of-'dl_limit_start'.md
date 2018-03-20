@@ -14,3 +14,5 @@
 ### idea:
 * I think the starting time point is more reasonable from (4).(The real speed limit will not have any other influence)
 * A better way, users can set the starting point.(The above four positions can be arbitrarily selected)
+### 
+Just my personal thoughts.
