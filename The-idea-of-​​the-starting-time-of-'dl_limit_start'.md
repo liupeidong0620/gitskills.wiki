@@ -8,7 +8,7 @@
 'dl_limit_start(curl 7.60.0-DEV)' This parameter will be updated after three seconds.The initial value is set at (1)
 
 ### possible problems:
-(1)(2)(3) may waste a lot of time，the actual download speed is likely to become very fast (The downloaded file is not very large).
+(1)(2)(3) may waste a lot of time，the actual download speed is likely to become very fast (Within three seconds may be unrestricted).
 
 ***
 ### idea:
