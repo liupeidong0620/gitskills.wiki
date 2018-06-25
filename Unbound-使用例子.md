@@ -21,7 +21,6 @@ unbound 解析配置文件工具:
 ### 模块配置参数
 ```
 #Unbound需要关联的数据
-```
 cache-max-ttl: 决定在redis的最大存活时间，（np-http-ttl必须小于它）
 #后端关闭tcp转发，模块才生效
 tcp-upstream: no
@@ -30,10 +29,13 @@ num-threads: 3
 #设置的模块执行顺序
 module-config: "cachedb validator netpas_http_mod iterator"
 ```
+
+```
 #线程池配置参数
 netpas-pool:
       np-threads-pool-num: 100 #对应的Unbound的主线程对应的线程池大小
 ```
+
 ```
 #后端http查询参数设置，可以根据权威域，配置多个(最多配置255个)
 netpas-http:
