@@ -41,20 +41,21 @@ netpas-pool:
 netpas-http:
       #http后端查询地址
       np-http-url: "http://127.0.0.1:80/hello"
-      #http查询超时时间(默认3s)
+      #http查询超时时间(单位:s,默认3s)
       np-http-timeout: 3
       #查询的权威(格式 xxx.xxx)
       np-auth-domain: "netpas.com"
-      #对于每一个http查询的结果，在redis的存活时间（单位s，默认604800，一个星期）
+      #对于每一个http查询的结果，在redis的存活时间（单位:s，默认604800，一个星期）
       np-http-ttl: 604800
 ```
 
 ### 使用例子
 ```
-cache-max-ttl: 864000
-tcp-upstream: no
-num-threads: 3
-module-config: "cachedb validator netpas_http_mod iterator"
+server:
+    cache-max-ttl: 864000
+    tcp-upstream: no
+    num-threads: 3
+    module-config: "cachedb validator netpas_http_mod iterator"
 #数据库配置
 cachedb:
     backend: "redis"
