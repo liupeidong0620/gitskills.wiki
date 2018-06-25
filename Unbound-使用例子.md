@@ -7,7 +7,7 @@ make
 make install
 
 ```
-### Unbound模块依赖库
+### Unbound编译依赖库
 * libevent-devel
 * libhiredis(源码安装)
 * expat-devel
@@ -20,7 +20,7 @@ unbound 解析配置文件工具:
 
 ### 模块配置参数
 ```
-#Unbound需要关联的数据
+#Unbound需要关联的参数
 cache-max-ttl: 决定在redis的最大存活时间，（np-http-ttl必须小于它）
 #后端关闭tcp转发，模块才生效
 tcp-upstream: no
