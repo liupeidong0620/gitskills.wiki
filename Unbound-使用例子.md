@@ -23,11 +23,11 @@ unbound 解析配置文件工具:
 #Unbound需要关联的数据
 ```
 cache-max-ttl: 决定在redis的最大存活时间，（np-http-ttl必须小于它）
-# 后端关闭tcp转发，模块才生效
+#后端关闭tcp转发，模块才生效
 tcp-upstream: no
-# Unbound的主模块线程个数，每一个线程对应一个线程池
+#Unbound的主模块线程个数，每一个线程对应一个线程池
 num-threads: 3
-# 设置的模块执行顺序
+#设置的模块执行顺序
 module-config: "cachedb validator netpas_http_mod iterator"
 ```
 #线程池配置参数
