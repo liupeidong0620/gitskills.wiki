@@ -7,9 +7,9 @@ make
 make install
 
 ```
-### 模块依赖库
+### Unbound模块依赖库
 * libevent-devel
-* libhiredis
+* libhiredis(源码安装)
 * expat-devel
 * openssl-devel
 * libcurl-devel
