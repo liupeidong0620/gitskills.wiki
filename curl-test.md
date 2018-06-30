@@ -56,6 +56,7 @@ The time consumed by DNS will affect the download time. For small files, there i
 
 ### test 3
 The modified code is free to control the starting point of limiting speed.
+Set the ttfb as the starting point of the speed limit.
 ### curl/curl version
 ```
 root@localhost bin]# ./curl -V
@@ -78,3 +79,7 @@ time_starttransfer: 1.517883
 time_total: 3.158309
 ```
 Real downloading file time：time_total - time_starttransfer = 1.64 s
+
+For me, the speed limit should start from ttfb.Only in this way can we limit the payload more accurately.
+
+But maybe other people have different needs.
