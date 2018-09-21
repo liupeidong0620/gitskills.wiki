@@ -69,7 +69,33 @@ const (
 	ModDone        // 子模块想结束工作是，传给核心模块的状态
 )
 ```
+### api请求
+```go
+type ApiInfo struct {
+	Path     string   // 请求版本号
+	FileName string   // 请求路径
+	Timeout  int      // 超时时间
+	Header   map[string]string  // 特殊化的http头部定义
 
+	Data []byte     // 返回的请求数据
+}
+```
+### 操作文件请求
+对于子模块来说，操作文件时，想要得到操作的文件路径，有两种方法:
+* Key == false时，由子模块提供文件的相对路径，核心模块找到真正的位置
+* Key == true时，提供文件的key值，核心模块根据key值到对应的地方去找路径。
+```go
+type UpdataFile struct {
+	FileName string    // 文件路径或者文件的key值
+	Key      bool    
+	FileType int      // 操作的配置文件类型
+
+	Data interface{}  // 操作的文件数据
+}
+```
+目前支持的文件类型：
+* yaml
+* csv
 
 
 
