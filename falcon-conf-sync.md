@@ -129,7 +129,19 @@ type Csv struct {
 	Data []CsvData
 }
 ```
+# log
+对于子模块的log日志规定:
 
+* 第一个参数是模块名字
+* 具体的错误信息
+* 导入log日志包名 `import log "falcon-conf-sync.src/log"`
+
+```go
+func Debug(mod string, v ...interface{})
+func Info(mod string, v ...interface{})
+func Warn(mod string, v ...interface{})
+func Error(mod string, v ...interface{})
+```
 # 例子
 
 ```go
