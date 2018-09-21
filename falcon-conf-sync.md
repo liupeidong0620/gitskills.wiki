@@ -87,6 +87,14 @@ type ApiInfo struct {
 |`403`|`未授权(Forbidden)`|
 |`304`|`没有任何更新`|
 |`4xx or 5xx`|`服务器级别的错误`|
+
+
+| 参数 | 默认值 | 备注 |
+| ---- | ------ | ---- |
+| `--api-base-url` | `https://api.letsvpn.work/` | |
+| `--daemon` | false | 默认为前台执行 |
+| `--logfile` | stdout | |
+| `--level` | ERROR |
 ### 操作文件请求
 对于子模块来说，操作文件时，想要得到操作的文件路径，有两种方法:
 * Key == false时，由子模块提供文件的相对路径，核心模块找到真正的位置
