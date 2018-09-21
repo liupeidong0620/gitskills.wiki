@@ -6,7 +6,7 @@ falcon-conf-sync 接口说明文档，便于快速开发子模块
 `type ModeInit func() (ModuleInterface, error)`
 
 * 编写子模块时，必须要实现这个函数，然后到falcon-conf-sync的指定地方去注册这个函数。
-* 返回值是方法的集合，有核心模块调用控制子模块。
+* 返回值是方法的集合，用于核心模块调用控制子模块。
 
 ### 注册位置
 `falcon-conf-sync.src/registered.go`中
@@ -17,7 +17,6 @@ import (
 )
 
 var modulesFunc []module.ModeInit = []module.ModeInit{
-	nodelist.NodeListInit,
 	testmodule.TestModuleInit, // 在这里注册handle
 }
 ```
@@ -40,21 +39,21 @@ type ModuleInterface interface {
 
 ## UpdataCfg(cfg []byte)
 将动态的配置文件信息以字节流的形式，传给子模块。
-子模块更不更新配置文件，由子模块自个决定。
+子模块更不更新配置，由子模块自个决定。
 
 ## CfgInit(cfg []byte) error
 第一次更新配置文件时，执行的函数，这里如果出错，整个程序都会启动不了。
 
 ## Run(data ModuleInfo) ModuleInfo
-这个函数时模块真正运行的，它承担着子模块和核心模块的交互。
+这个函数承担着子模块和核心模块的交互。
 ### 输入和输出
 ```go
 type ModuleInfo struct {
 	Status int     // 当前的执行的模块状态
-	Step   int     // 子模块和核心模块的交互次数，也就是子模块执行了多次次
+	Step   int     // 子模块和核心模块的交互次数，也就是子模块执行了多少次
 	Err    error   // 错误信息
 
-	Data interface{}  // 传给核心模块的信息
+	Data interface{}  // 请求的数据
 	Ctx  interface{}  // 用户自定义的信息，每次交互完成后，这个信息返回给子模块。
 }
 ```
@@ -66,7 +65,7 @@ const (
 	ModReqApi        // http/https请求
 	ModReadFile      // 子模块读取文件请求
 	ModWriteFile     // 子模块写文件请求
-	ModDone        // 子模块想结束工作是，传给核心模块的状态
+	ModDone        // 子模块想结束工作时，传给核心模块的状态
 )
 ```
 ### api请求
@@ -96,8 +95,23 @@ type UpdataFile struct {
 目前支持的文件类型：
 * yaml
 * csv
+### yaml文件操作数据
+yaml文件就是一个key-value操作
+```go
+type Yaml struct {
+	Key   string
+	Value string
+}
 
+```
 
+### csv 文件操作数据
+csv写文件的操作
+```go
+type Csv struct {
+	Data []CsvData
+}
+```
 
 # 例子
 
@@ -126,3 +140,4 @@ func (cfg *config) Run(data module.ModuleInfo) module.ModuleInfo {
 	return res
 }
 ```
+更详细的例子查看`falcon-conf-sync.src/node_list`
