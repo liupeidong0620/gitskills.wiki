@@ -1,5 +1,5 @@
 # falcon-conf-sync.module.wiki
-falcon-conf-sync 接口说明文档，便于快速开发子模块
+falcon-conf-sync 接口说明文档，便于快速开发子模块。
 这里描述的接口内容对应 falcon-conf-sync 版本为：0.2.0
 
 # 注册handle
@@ -57,6 +57,7 @@ type ModuleInfo struct {
 	Ctx  interface{}  // 用户自定义的信息，每次交互完成后，这个信息返回给子模块。
 }
 ```
+请求的数据类型和模块状态码一定要对应，或者返回错误信息。
 
 ### 子模块运行状态
 ```go
