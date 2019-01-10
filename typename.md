@@ -22,13 +22,13 @@ func initException(e *exceptionData, err error) {
 golang net err relation:
 
 error ----> net.Error ---> net.OpError
-                            net.OpError.Err|
-                                                      |--------> *net.DNSError
-                                                      |--------> *net.InvaildAddrError
-                                                      |--------> *net.UnkonwnNetworkError
-                                                      |---------> *net.AddrError
-                                                      |---------> *net.DNSConfigError
-                                                      |---------> *os.SyscallError -----> *os.SyscallError.Err---> sys.Errno
+                  net.OpError.Err|
+                                 |--------> *net.DNSError
+                                 |--------> *net.InvaildAddrError
+                                 |--------> *net.UnkonwnNetworkError
+                                 |---------> *net.AddrError
+                                 |---------> *net.DNSConfigError
+                                 |---------> *os.SyscallError -----> *os.SyscallError.Err---> sys.Errno
 ```
 
 This place will affect the error classification. [Please see here](https://github.com/elastic/apm-server/blob/558480cab0d98450658510891f7461c0425d9a8c/processor/error/event.go#L236-L269).I hope to get a more accurate error classification.
